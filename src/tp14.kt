@@ -1,30 +1,30 @@
 import kotlinx.coroutines.*
 //1
-suspend fun verifierDisponibilite() {
-    println("Vérification des ingrédients...")
-    delay(2000)
-    println("Ingrédients disponibles ")
-}
-//2
-suspend fun preparerCommande() {
-    println("Préparation de la commande...")
-    delay(5000)
-    println("Commande prête ")
-}
-//3
-suspend fun livrerRepas() = withContext(Dispatchers.IO) {
-    println("Livraison du repas en cours...")
-    delay(3000)
-    println("Repas livré ")
-}
-//4
-fun main() = runBlocking {
-    println("Début du traitement de la commande ")
+fun main()=runBlocking {
+    print("avec job")
 
-    verifierDisponibilite()
-    preparerCommande()
-    livrerRepas()
+    val job = Job()
+    val scope = CoroutineScope(Dispatchers.Default+job)
 
-    println("Commande terminée avec succès ")
+    scope.launch {
+        try {
+            delay(500)
+            println("apres 500ms")
+            throw Exception("erreure")
+        }catch(e: Exception){
+            println("exeption - ${e.message}")
+        }
+     }
+    scope.launch {
+        try {
+            delay(500)
+            println("apres 500ms")
+            throw Exception("erreure")
+        }catch(e: Exception){
+            println(" annuler")
+        }
+    }
+    delay(1500)
+    println("fin")
+
 }
-
